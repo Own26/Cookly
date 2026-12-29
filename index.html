@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>Cookly</title>
+
+  <link rel="stylesheet" href="./bootstrap/css/bootstrap.min.css">
+  <link rel="stylesheet" href="./style.css">
+  <link rel="manifest" href="./site.webmanifest">
+  <meta name="theme-color" content="#315b43">
+
+  <script src="./bootstrap/js/bootstrap.bundle.min.js" defer></script>
+  <script src="./js/pwa.js" defer></script>
+  <script src="./js/mealdb.js" defer></script>
+</head>
+
+<body>
+  <header>
+    <nav class="navbar navbar-expand-lg bg-white shadow-sm">
+      <div class="container-fluid">
+
+        <a class="navbar-brand" href="index.html">
+          <img src="./img/logoecriture.png" alt="Cookly">
+        </a>
+
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu"
+          aria-controls="menu" aria-expanded="false" aria-label="Ouvrir le menu">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="menu">
+          <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+            <li class="nav-item">
+              <a class="nav-link active" aria-current="page" href="index.html">Découvrir</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="aliments.html">Garde-Manger</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="mesrecettes.html">Mes recettes</a>
+            </li>
+          </ul>
+        </div>
+
+      </div>
+    </nav>
+  </header>
+
+  <main>
+
+    <section class="accueil container py-5">
+      <h1 class="text-center mb-4">Qu'est-ce qu'on cuisine aujourd'hui ?</h1>
+    </section>
+
+    <section class="recettes container-fluid px-3 px-md-4 py-4">
+      <h2 class="mb-4">À découvrir aujourd'hui</h2>
+
+      <div class="bloc">
+        <div id="grille" class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-4 row-cols-xxl-5 g-4"></div>
+
+        <div class="text-center mt-5">
+          <h3 class="mb-3">Rechercher d'autres recettes ?</h3>
+
+          <div class="bouton">
+            <button id="plus" type="button">
+              Charger d'autres recettes
+              <span class="fleche">›</span>
+            </button>
+            <div class="reflet"></div>
+          </div>
+        </div>
+
+        <p id="erreur"></p>
+      </div>
+    </section>
+
+  </main>
+
+  <div class="modal fade" id="fenetre" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+      <div class="modal-content">
+        <div class="modal-header border-0 pb-0">
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fermer"></button>
+        </div>
+        <div class="modal-body pt-0" id="detail"></div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="bg-white shadow-sm py-3 px-4 d-flex justify-content-between align-items-center">
+    <p class="mb-0">Cookly</p>
+    <span>© 2026 Cookly · Projet étudiant</span>
+  </footer>
+<!-- Modale d'installation PWA -->
+<div class="modal fade" id="installModal" tabindex="-1" aria-labelledby="installModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content text-center p-3">
+      <div class="modal-header border-0 pb-0">
+        <h5 class="modal-title fw-bold w-100" id="installModalLabel" style="color: #315b43;">
+          Installer Cookly
+        </h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fermer"></button>
+      </div>
+      <div class="modal-body">
+        <img src="./img/logoecriture.png" alt="Logo Cookly" style="width: 80px;" class="mb-3">
+        <p class="mb-0">
+          Ajoute Cookly sur ton écran d'accueil pour y accéder plus rapidement, même hors ligne.
+        </p>
+      </div>
+      <div class="modal-footer border-0 justify-content-center gap-2 pt-0">
+        <button type="button" id="declineInstall" class="btn btn-outline-secondary rounded-pill px-4" data-bs-dismiss="modal">
+          Plus tard
+        </button>
+        <button type="button" id="confirmInstall" class="btn vert">
+          Installer
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+
+</html>

@@ -1,0 +1,26 @@
+{
+  "id": "./index.html",
+  "name": "Cookly - Recettes et cuisine",
+  "short_name": "Cookly",
+  "description": "Découvrez, partagez et organisez vos recettes de cuisine.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "theme_color": "#315b43",
+  "background_color": "#fbfaf6",
+"icons": [
+    {
+      "src": "./favicon/web-app-manifest-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./favicon/web-app-manifest-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

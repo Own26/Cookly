@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Garde-Manger - Cookly</title>
+
+<link rel="manifest" href="./site.webmanifest">
+    <meta name="theme-color" content="#315b43">
+    
+
+    <link rel="stylesheet" href="./bootstrap/css/bootstrap.min.css">
+    <link rel="stylesheet" href="./style.css">
+
+    <script src="./bootstrap/js/bootstrap.bundle.min.js" defer></script>
+    <script src="./js/aliments.js" defer></script>
+    <script src="./js/pwa.js" defer></script>
+</head>
+
+<body>
+
+    <header>
+        <nav class="navbar navbar-expand-lg bg-white shadow-sm">
+            <div class="container-fluid">
+
+                <a class="navbar-brand" href="index.html">
+                    <img src="./img/logoecriture.png" alt="Cookly">
+                </a>
+
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu"
+                    aria-controls="menu" aria-expanded="false" aria-label="Ouvrir le menu">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <div class="collapse navbar-collapse" id="menu">
+                    <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+                        <li class="nav-item">
+                            <a class="nav-link" href="index.html">Découvrir</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link active" aria-current="page" href="aliments.html">Garde-Manger</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="mesrecettes.html">Mes recettes</a>
+                        </li>
+                    </ul>
+                </div>
+
+            </div>
+        </nav>
+    </header>
+
+    <main class="container py-5">
+
+        <section class="text-center mb-5">
+            <h1>Garde-Manger</h1>
+            <p>Note les aliments que tu as chez toi et trouve les magasins proches grâce au GPS.</p>
+        </section>
+
+        <section class="zone mb-5">
+            <h2 class="mb-3">Mes aliments</h2>
+
+            <form id="formAliment" class="row g-2 mb-4">
+                <div class="col-12 col-sm-6">
+                    <input type="text" id="nom" class="form-control" placeholder="Ex : Pâtes, tomates..." required>
+                </div>
+
+                <div class="col-8 col-sm-4">
+                    <input type="text" id="quantite" class="form-control" placeholder="Quantité (ex : 500 g)">
+                </div>
+
+                <div class="col-4 col-sm-2">
+                    <button type="submit" class="btn vert w-100">Ajouter</button>
+                </div>
+            </form>
+
+            <ul id="listeAliments" class="list-group list-group-flush"></ul>
+
+            <p id="videAliments" class="text-center py-3 mb-0">
+                Ton garde-manger est vide pour l'instant.
+            </p>
+        </section>
+
+        <section class="zone">
+            <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-3">
+                <div>
+                    <h2 class="mb-1">Magasins autour de moi</h2>
+                    <p class="mb-0">Supermarchés et épiceries dans un rayon de 5 km.</p>
+                </div>
+
+                <button type="button" id="localiser" class="btn vert">
+                    Localiser les magasins
+                </button>
+            </div>
+
+            <p id="statut" class="statut" role="status"></p>
+
+            <div id="listeMagasins" class="row g-3 mt-1"></div>
+        </section>
+
+    </main>
+
+    <footer class="bg-white shadow-sm py-3 px-4 d-flex justify-content-between align-items-center">
+        <p class="mb-0">Cookly</p>
+        <span>© 2026 Cookly · Projet étudiant</span>
+    </footer>
+
+</body>
+
+</html>
