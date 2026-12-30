@@ -2,7 +2,7 @@
 /* CONSTANTES                                                                 */
 /******************************************************************************/
 
-const VERSION = "cookly-v25";
+const VERSION = "cookly-v24";
 
 const RESSOURCES = [
     "./",
@@ -43,12 +43,7 @@ self.addEventListener("fetch", onFetch);
 function onInstall(event) {
     console.log("Installation de Cookly");
 
-    event.waitUntil(
-        (async () => {
-            await caching();
-            await self.skipWaiting();
-        })()
-    );
+    event.waitUntil(caching());
 }
 
 /******************************************************************************/
