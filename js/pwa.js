@@ -135,9 +135,10 @@ async function registerServiceWorker() {
     }
 
     try {
-        const REGISTRATION = await navigator.serviceWorker.register("./service_worker.js");
+        const REGISTRATION = await navigator.serviceWorker.register("./service_worker.js", {
+            updateViaCache: "none"
+        });
 
-        // Vérifie si un nouveau SW est déjà en attente (cas de ton #3394)
         if (REGISTRATION.waiting && navigator.serviceWorker.controller) {
             afficherBoutonMaj();
         }
@@ -155,7 +156,7 @@ async function registerServiceWorker() {
 /******************************************************************************/
 
 function afficherBoutonMaj() {
-    console.log("PWA Updated");
+    console.log("PWA Updated - bouton affiché");
     if (RELOAD_BUTTON) {
         RELOAD_BUTTON.classList.remove("d-none");
         RELOAD_BUTTON.disabled = false;
@@ -163,7 +164,7 @@ function afficherBoutonMaj() {
 }
 
 function onUpdateFound(event) {
-    console.debug("onUpdateFound()");
+    console.log("onUpdateFound() déclenché");
 
     const REGISTRATION = event.target;
     const SERVICE_WORKER = REGISTRATION.installing;
@@ -175,11 +176,16 @@ function onUpdateFound(event) {
 function onStateChange(event) {
     const SERVICE_WORKER = event.target;
 
-    console.debug("onStateChange", SERVICE_WORKER.state);
+    console.log("onStateChange :", SERVICE_WORKER.state);
 
     if (SERVICE_WORKER.state === "installed" && navigator.serviceWorker.controller) {
         afficherBoutonMaj();
     }
+}
+
+function reloadPwa() {
+    console.log("reloadPwa()");
+    window.location.reload();
 }
 
 /******************************************************************************/
@@ -195,11 +201,9 @@ async function partagerRecette(titre, texte, url = window.location.href) {
                 url: url
             });
         } catch (err) {
-            // L'utilisateur a simplement annulé le partage
             console.log("Partage annulé", err);
         }
     } else if (navigator.clipboard) {
-        // Fallback PC : copie dans le presse-papiers
         await navigator.clipboard.writeText(`${titre} — ${texte}\n${url}`);
         alert("Lien de la recette copié dans le presse-papiers !");
     }
