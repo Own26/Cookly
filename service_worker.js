@@ -2,7 +2,7 @@
 /* CONSTANTES                                                                 */
 /******************************************************************************/
 
-const VERSION = "cookly-v14";
+const VERSION = "cookly-v15";
 
 const RESSOURCES = [
     "./",
@@ -24,8 +24,8 @@ const RESSOURCES = [
     // Images & Manifest
     "./img/logoecriture.png",
     "./site.webmanifest",
-    "./web-app-manifest-192x192.png",
-    "./web-app-manifest-512x512.png"
+    "./favicon/web-app-manifest-192x192.png",
+    "./favicon/web-app-manifest-512x512.png"
 ];
 
 /******************************************************************************/

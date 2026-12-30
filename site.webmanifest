@@ -9,7 +9,7 @@
   "orientation": "portrait",
   "theme_color": "#315b43",
   "background_color": "#fbfaf6",
-"icons": [
+  "icons": [
     {
       "src": "./favicon/web-app-manifest-192x192.png",
       "sizes": "192x192",
