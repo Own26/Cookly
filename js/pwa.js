@@ -136,6 +136,12 @@ async function registerServiceWorker() {
 
     try {
         const REGISTRATION = await navigator.serviceWorker.register("./service_worker.js");
+
+        // Vérifie si un nouveau SW est déjà en attente (cas de ton #3394)
+        if (REGISTRATION.waiting && navigator.serviceWorker.controller) {
+            afficherBoutonMaj();
+        }
+
         REGISTRATION.onupdatefound = onUpdateFound;
         await REGISTRATION.update();
         console.log("Service Worker enregistré :", REGISTRATION.scope);
@@ -147,6 +153,14 @@ async function registerServiceWorker() {
 /******************************************************************************/
 /* MISE À JOUR SERVICE WORKER                                                 */
 /******************************************************************************/
+
+function afficherBoutonMaj() {
+    console.log("PWA Updated");
+    if (RELOAD_BUTTON) {
+        RELOAD_BUTTON.classList.remove("d-none");
+        RELOAD_BUTTON.disabled = false;
+    }
+}
 
 function onUpdateFound(event) {
     console.debug("onUpdateFound()");
@@ -164,17 +178,8 @@ function onStateChange(event) {
     console.debug("onStateChange", SERVICE_WORKER.state);
 
     if (SERVICE_WORKER.state === "installed" && navigator.serviceWorker.controller) {
-        console.log("PWA Updated");
-        if (RELOAD_BUTTON) {
-            RELOAD_BUTTON.disabled = false;
-        }
+        afficherBoutonMaj();
     }
-}
-
-function reloadPwa() {
-    console.debug("reloadPwa()");
-
-    window.location.reload();
 }
 
 /******************************************************************************/
