@@ -16,23 +16,23 @@
   <script src="./js/pwa.js" defer></script>
   <script src="./js/mealdb.js" defer></script>
 
-<!-- Informations générales -->
-    <meta name="author" content="Own26">
-    <meta name="description" content="Découvrez, partagez et organisez vos recettes de cuisine avec Cookly.">
+  <!-- Informations générales -->
+  <meta name="author" content="Own26">
+  <meta name="description" content="Découvrez, partagez et organisez vos recettes de cuisine avec Cookly.">
 
-    <!-- Open Graph (aperçu lors du partage sur les réseaux / SMS / WhatsApp) -->
-    <meta property="og:title" content="Cookly - Recettes et cuisine">
-    <meta property="og:description" content="Découvrez, partagez et organisez vos recettes de cuisine.">
-    <meta property="og:type" content="website">
-    <meta property="og:locale" content="fr_FR">
-    <meta property="og:url" content="https://own26.github.io/Cookly/">
-    <meta property="og:image" content="https://own26.github.io/Cookly/favicon/web-app-manifest-512x512.png">
+  <!-- Open Graph (aperçu lors du partage sur les réseaux / SMS / WhatsApp) -->
+  <meta property="og:title" content="Cookly - Recettes et cuisine">
+  <meta property="og:description" content="Découvrez, partagez et organisez vos recettes de cuisine.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:url" content="https://own26.github.io/Cookly/">
+  <meta property="og:image" content="https://own26.github.io/Cookly/favicon/web-app-manifest-512x512.png">
 
-    <!-- Icônes navigateur et iOS -->
-    <meta name="apple-mobile-web-app-title" content="Cookly">
-    <link rel="apple-touch-icon" sizes="180x180" href="./favicon/web-app-manifest-192x192.png">
-    <link rel="icon" type="image/png" href="./favicon/web-app-manifest-192x192.png" sizes="192x192">
-    <link rel="shortcut icon" href="./favicon/web-app-manifest-192x192.png">
+  <!-- Icônes navigateur et iOS -->
+  <meta name="apple-mobile-web-app-title" content="Cookly">
+  <link rel="apple-touch-icon" sizes="180x180" href="./favicon/web-app-manifest-192x192.png">
+  <link rel="icon" type="image/png" href="./favicon/web-app-manifest-192x192.png" sizes="192x192">
+  <link rel="shortcut icon" href="./favicon/web-app-manifest-192x192.png">
 </head>
 
 <body>
@@ -68,9 +68,9 @@
   </header>
 
   <main>
-<button id="reload_button" class="btn btn-outline-success btn-sm" disabled>Mettre à jour</button>
+    <button id="reload_button" class="btn btn-outline-success btn-sm d-none">Mettre à jour</button>
     <section class="accueil container py-5">
-      <h1 class="text-center mb-4">Qu'est-ce qu'on cuisine aujourd'hui ? Alright</h1>
+      <h1 class="text-center mb-4">Qu'est-ce qu'on cuisine aujourd'hui ?</h1>
     </section>
 
     <section class="recettes container-fluid px-3 px-md-4 py-4">
@@ -112,33 +112,34 @@
     <p class="mb-0">Cookly</p>
     <span>© 2026 Cookly · Projet étudiant</span>
   </footer>
-<!-- Modale d'installation PWA -->
-<div class="modal fade" id="installModal" tabindex="-1" aria-labelledby="installModalLabel" aria-hidden="true">
-  <div class="modal-dialog modal-dialog-centered">
-    <div class="modal-content text-center p-3">
-      <div class="modal-header border-0 pb-0">
-        <h5 class="modal-title fw-bold w-100" id="installModalLabel" style="color: #315b43;">
-          Installer Cookly
-        </h5>
-        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fermer"></button>
-      </div>
-      <div class="modal-body">
-        <img src="./img/logoecriture.png" alt="Logo Cookly" style="width: 80px;" class="mb-3">
-        <p class="mb-0">
-          Ajoute Cookly sur ton écran d'accueil pour y accéder plus rapidement, même hors ligne.
-        </p>
-      </div>
-      <div class="modal-footer border-0 justify-content-center gap-2 pt-0">
-        <button type="button" id="declineInstall" class="btn btn-outline-secondary rounded-pill px-4" data-bs-dismiss="modal">
-          Plus tard
-        </button>
-        <button type="button" id="confirmInstall" class="btn vert">
-          Installer
-        </button>
+  <!-- Modale d'installation PWA -->
+  <div class="modal fade" id="installModal" tabindex="-1" aria-labelledby="installModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content text-center p-3">
+        <div class="modal-header border-0 pb-0">
+          <h5 class="modal-title fw-bold w-100" id="installModalLabel" style="color: #315b43;">
+            Installer Cookly
+          </h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fermer"></button>
+        </div>
+        <div class="modal-body">
+          <img src="./img/logoecriture.png" alt="Logo Cookly" style="width: 80px;" class="mb-3">
+          <p class="mb-0">
+            Ajoute Cookly sur ton écran d'accueil pour y accéder plus rapidement, même hors ligne.
+          </p>
+        </div>
+        <div class="modal-footer border-0 justify-content-center gap-2 pt-0">
+          <button type="button" id="declineInstall" class="btn btn-outline-secondary rounded-pill px-4"
+            data-bs-dismiss="modal">
+            Plus tard
+          </button>
+          <button type="button" id="confirmInstall" class="btn vert">
+            Installer
+          </button>
+        </div>
       </div>
     </div>
   </div>
-</div>
 </body>
 
 </html>
