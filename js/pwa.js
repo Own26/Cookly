@@ -139,6 +139,40 @@ async function registerServiceWorker() {
 }
 
 /******************************************************************************/
+/* VIBRER TELEPHONE                                                           */
+/******************************************************************************/
+
+function vibrer(motif = 40) {
+    if ("vibrate" in navigator) {
+        navigator.vibrate(motif);
+    }
+}
+
+/******************************************************************************/
+/* PARTAGER                                                                   */
+/******************************************************************************/
+
+async function partagerRecette(titre, texte, url = window.location.href) {
+    if (navigator.share) {
+        try {
+            await navigator.share({
+                title: titre,
+                text: texte,
+                url: url
+            });
+            vibrer(30);
+        } catch (err) {
+            // L'utilisateur a simplement annulé le partage
+            console.log("Partage annulé", err);
+        }
+    } else if (navigator.clipboard) {
+        // Fallback PC : copie dans le presse-papiers
+        await navigator.clipboard.writeText(`${titre} — ${texte}\n${url}`);
+        alert("Lien de la recette copié dans le presse-papiers !");
+    }
+}
+
+/******************************************************************************/
 /* LANCEMENT                                                                  */
 /******************************************************************************/
 

@@ -64,6 +64,7 @@ FORMULAIRE.addEventListener("submit", function (evenement) {
     aliments.push({ nom: nom, quantite: CHAMP_QUANTITE.value.trim() });
 
     sauvegarder(aliments);
+    vibrer(50);
     FORMULAIRE.reset();
     afficherAliments();
 });
@@ -76,15 +77,61 @@ LISTE_ALIMENTS.addEventListener("click", function (evenement) {
     aliments.splice(Number(bouton.dataset.supprimer), 1);
 
     sauvegarder(aliments);
+    vibrer([30, 40, 30]);
     afficherAliments();
 });
 
 
-/* GPS et magasins */
+/* GPS, magasins et carte Leaflet */
+
+let carteLeaflet = null;
+let calqueMarqueurs = null;
 
 function afficherStatut(message, type) {
     STATUT.textContent = message;
     STATUT.className = "statut" + (type ? " " + type : "");
+}
+
+function afficherCarte(lat, lon, magasins) {
+    const divCarte = document.getElementById("carteMagasins");
+    if (!divCarte || typeof L === "undefined") return;
+
+    divCarte.style.display = "block";
+
+    // Initialisation de la carte si elle n'existe pas encore
+    if (!carteLeaflet) {
+        carteLeaflet = L.map("carteMagasins").setView([lat, lon], 13);
+
+        L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+            attribution: "&copy; OpenStreetMap"
+        }).addTo(carteLeaflet);
+
+        calqueMarqueurs = L.layerGroup().addTo(carteLeaflet);
+    } else {
+        carteLeaflet.setView([lat, lon], 13);
+        calqueMarqueurs.clearLayers();
+    }
+
+    // Marqueur de la position de l'utilisateur
+    L.marker([lat, lon])
+        .addTo(calqueMarqueurs)
+        .bindPopup("<strong>Vous êtes ici</strong>")
+        .openPopup();
+
+    // Marqueurs des magasins trouvés
+    magasins.forEach(function (magasin) {
+        if (magasin.lat && magasin.lon) {
+            const popupHtml = `<strong>${magasin.nom}</strong><br>${magasin.adresse}`;
+            L.marker([magasin.lat, magasin.lon])
+                .addTo(calqueMarqueurs)
+                .bindPopup(popupHtml);
+        }
+    });
+
+    // Corrige l'affichage si la div était masquée
+    setTimeout(function () {
+        carteLeaflet.invalidateSize();
+    }, 200);
 }
 
 function afficherMagasins(magasins) {
@@ -156,7 +203,9 @@ async function chercherMagasins(lat, lon) {
                 return {
                     nom: tags.name || "Supermarché",
                     type: "Supermarché",
-                    adresse: adresse
+                    adresse: adresse,
+                    lat: el.lat || (el.center ? el.center.lat : null),
+                    lon: el.lon || (el.center ? el.center.lon : null)
                 };
             })
             .filter(function (magasin) {
@@ -165,6 +214,7 @@ async function chercherMagasins(lat, lon) {
             .slice(0, 5);
 
         afficherStatut(magasins.length + " magasin(s) trouvé(s) près de toi.", "ok");
+        afficherCarte(lat, lon, magasins);
         afficherMagasins(magasins);
     } catch (erreur) {
         console.error("Erreur API :", erreur);

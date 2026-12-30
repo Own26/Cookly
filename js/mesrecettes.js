@@ -142,7 +142,14 @@ function ouvrirRecette(recette) {
         <ul class="liste-ingredients">${ingredients}</ul>
         <h3>Instructions</h3>
         <p class="instructions">${recette.strInstructions || "Aucune instruction disponible."}</p>
+        <div class="mt-3">
+            <button class="partager btn btn-outline-secondary rounded-pill px-4" type="button">Partager</button>
+        </div>
     `;
+
+    DETAIL.querySelector(".partager").addEventListener("click", function () {
+        partagerRecette(recette.strMeal, `Découvre la recette : ${recette.strMeal}`);
+    });
 
     modaleRecette.show();
 }
@@ -184,6 +191,7 @@ function prendrePhoto() {
     APERCU.src = image;
     APERCU.hidden = false;
 
+    vibrer(40);
     fermerCamera();
 }
 
@@ -222,6 +230,7 @@ FORMULAIRE.addEventListener("submit", function (evenement) {
 
     try {
         localStorage.setItem(CLE_PERSO, JSON.stringify(recettes));
+        vibrer(50);
 
         FORMULAIRE.reset();
         image = "";
@@ -244,6 +253,7 @@ document.addEventListener("click", function (evenement) {
 
     if (boutonRetirer) {
         retirer(CLE_FAVORIS, Number(boutonRetirer.dataset.retirer));
+        vibrer([30, 40, 30]);
         afficherFavoris();
         return;
     }
@@ -258,6 +268,7 @@ document.addEventListener("click", function (evenement) {
 
     if (boutonSupprimer) {
         retirer(CLE_PERSO, Number(boutonSupprimer.dataset.supprimer));
+        vibrer([30, 40, 30]);
         afficherPerso();
     }
 });

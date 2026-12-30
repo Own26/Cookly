@@ -120,14 +120,22 @@ function ouvrirRecette(recette) {
     <ul class="liste-ingredients">${ingredients}</ul>
     <h3>Instructions</h3>
     <p class="instructions">${recette.strInstructions || "Aucune instruction disponible."}</p>
-    <button class="garder" type="button">Enregistrer dans mes favoris</button>
+    <div class="d-flex flex-wrap gap-2 mt-3">
+      <button class="garder" type="button">Enregistrer dans mes favoris</button>
+      <button class="partager btn btn-outline-secondary rounded-pill px-4" type="button">Partager</button>
+    </div>
   `;
 
   modaleRecette.show();
 
   DETAIL.querySelector(".garder").addEventListener("click", function () {
     enregistrer(recette);
+    vibrer(50);
     modaleRecette.hide();
+  });
+
+  DETAIL.querySelector(".partager").addEventListener("click", function () {
+    partagerRecette(recette.strMeal, `Découvre la recette : ${recette.strMeal}`);
   });
 }
 

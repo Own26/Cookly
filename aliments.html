@@ -7,16 +7,17 @@
 
     <title>Garde-Manger - Cookly</title>
 
-<link rel="manifest" href="./site.webmanifest">
+    <link rel="manifest" href="./site.webmanifest">
     <meta name="theme-color" content="#315b43">
-    
 
     <link rel="stylesheet" href="./bootstrap/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
     <link rel="stylesheet" href="./style.css">
 
     <script src="./bootstrap/js/bootstrap.bundle.min.js" defer></script>
-    <script src="./js/aliments.js" defer></script>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" defer></script>
     <script src="./js/pwa.js" defer></script>
+    <script src="./js/aliments.js" defer></script>
 </head>
 
 <body>
@@ -96,7 +97,7 @@
             </div>
 
             <p id="statut" class="statut" role="status"></p>
-
+            <div id="carteMagasins" class="rounded-4 shadow-sm mb-3" style="height: 300px; display: none;"></div>
             <div id="listeMagasins" class="row g-3 mt-1"></div>
         </section>
 
