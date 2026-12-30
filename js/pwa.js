@@ -5,6 +5,7 @@
 const INSTALL_MODAL_EL = document.getElementById("installModal");
 const INSTALL_BUTTON = document.getElementById("confirmInstall");
 const DECLINE_BUTTON = document.getElementById("declineInstall");
+const RELOAD_BUTTON = document.getElementById("reload_button");
 
 const modaleInstall = INSTALL_MODAL_EL
     ? new bootstrap.Modal(INSTALL_MODAL_EL)
@@ -51,6 +52,10 @@ function main() {
         INSTALL_MODAL_EL.addEventListener("hidden.bs.modal", function () {
             sessionStorage.setItem(REFUS_INSTALL_KEY, "true");
         });
+    }
+
+    if (RELOAD_BUTTON) {
+        RELOAD_BUTTON.addEventListener("click", reloadPwa);
     }
 
     if (isAppInstalled()) {
@@ -131,11 +136,45 @@ async function registerServiceWorker() {
 
     try {
         const REGISTRATION = await navigator.serviceWorker.register("./service_worker.js");
+        REGISTRATION.onupdatefound = onUpdateFound;
         await REGISTRATION.update();
         console.log("Service Worker enregistré :", REGISTRATION.scope);
     } catch (error) {
         console.error("Erreur d'enregistrement du Service Worker :", error);
     }
+}
+
+/******************************************************************************/
+/* MISE À JOUR SERVICE WORKER                                                 */
+/******************************************************************************/
+
+function onUpdateFound(event) {
+    console.debug("onUpdateFound()");
+
+    const REGISTRATION = event.target;
+    const SERVICE_WORKER = REGISTRATION.installing;
+    if (SERVICE_WORKER) {
+        SERVICE_WORKER.addEventListener("statechange", onStateChange);
+    }
+}
+
+function onStateChange(event) {
+    const SERVICE_WORKER = event.target;
+
+    console.debug("onStateChange", SERVICE_WORKER.state);
+
+    if (SERVICE_WORKER.state === "installed" && navigator.serviceWorker.controller) {
+        console.log("PWA Updated");
+        if (RELOAD_BUTTON) {
+            RELOAD_BUTTON.disabled = false;
+        }
+    }
+}
+
+function reloadPwa() {
+    console.debug("reloadPwa()");
+
+    window.location.reload();
 }
 
 /******************************************************************************/
