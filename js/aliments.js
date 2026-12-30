@@ -64,7 +64,6 @@ FORMULAIRE.addEventListener("submit", function (evenement) {
     aliments.push({ nom: nom, quantite: CHAMP_QUANTITE.value.trim() });
 
     sauvegarder(aliments);
-    vibrer(50);
     FORMULAIRE.reset();
     afficherAliments();
 });
@@ -77,7 +76,6 @@ LISTE_ALIMENTS.addEventListener("click", function (evenement) {
     aliments.splice(Number(bouton.dataset.supprimer), 1);
 
     sauvegarder(aliments);
-    vibrer([30, 40, 30]);
     afficherAliments();
 });
 

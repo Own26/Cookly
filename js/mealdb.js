@@ -130,7 +130,6 @@ function ouvrirRecette(recette) {
 
   DETAIL.querySelector(".garder").addEventListener("click", function () {
     enregistrer(recette);
-    vibrer(50);
     modaleRecette.hide();
   });
 

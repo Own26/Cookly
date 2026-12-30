@@ -139,16 +139,6 @@ async function registerServiceWorker() {
 }
 
 /******************************************************************************/
-/* VIBRER TELEPHONE                                                           */
-/******************************************************************************/
-
-function vibrer(motif = 40) {
-    if ("vibrate" in navigator) {
-        navigator.vibrate(motif);
-    }
-}
-
-/******************************************************************************/
 /* PARTAGER                                                                   */
 /******************************************************************************/
 
@@ -160,7 +150,6 @@ async function partagerRecette(titre, texte, url = window.location.href) {
                 text: texte,
                 url: url
             });
-            vibrer(30);
         } catch (err) {
             // L'utilisateur a simplement annulé le partage
             console.log("Partage annulé", err);

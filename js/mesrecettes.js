@@ -191,7 +191,6 @@ function prendrePhoto() {
     APERCU.src = image;
     APERCU.hidden = false;
 
-    vibrer(40);
     fermerCamera();
 }
 
@@ -230,7 +229,6 @@ FORMULAIRE.addEventListener("submit", function (evenement) {
 
     try {
         localStorage.setItem(CLE_PERSO, JSON.stringify(recettes));
-        vibrer(50);
 
         FORMULAIRE.reset();
         image = "";
@@ -253,7 +251,6 @@ document.addEventListener("click", function (evenement) {
 
     if (boutonRetirer) {
         retirer(CLE_FAVORIS, Number(boutonRetirer.dataset.retirer));
-        vibrer([30, 40, 30]);
         afficherFavoris();
         return;
     }
@@ -268,7 +265,6 @@ document.addEventListener("click", function (evenement) {
 
     if (boutonSupprimer) {
         retirer(CLE_PERSO, Number(boutonSupprimer.dataset.supprimer));
-        vibrer([30, 40, 30]);
         afficherPerso();
     }
 });
