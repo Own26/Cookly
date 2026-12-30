@@ -75,7 +75,7 @@ function afficherFavoris() {
     recettes.forEach(function (recette, index) {
         ajouterColonne(LISTE_FAVORIS, `
             <article class="card h-100 shadow-sm border-0 rounded-4 overflow-hidden carte" data-voir="${index}" style="cursor: pointer;">
-                <img src="${recette.strMealThumb}" class="card-img-top object-fit-cover" style="height: 190px;" alt="Photo de la recette">
+                <img src="${recette.strMealThumb}" class="card-img-top object-fit-cover" style="height: 190px;" alt="Photo de la recette" onerror="this.onerror=null; this.src='./img/logoecriture.png';">
                 <div class="card-body d-flex flex-column">
                     <h3 class="card-title h5 fw-bold" style="color: #315b43;">${recette.strMeal}</h3>
                     <div class="mb-3">
@@ -133,7 +133,7 @@ function ouvrirRecette(recette) {
 
     DETAIL.innerHTML = `
         <h2>${recette.strMeal}</h2>
-        <img class="grande-image" src="${recette.strMealThumb}" alt="Image recette">
+        <img class="grande-image" src="${recette.strMealThumb}" alt="Image recette" onerror="this.onerror=null; this.src='./img/logoecriture.png';">
         <div class="badges">
             <span class="badge-info">${recette.strCategory || "Catégorie non précisée"}</span>
             <span class="badge-info">${recette.strArea || "Origine non précisée"}</span>

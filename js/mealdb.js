@@ -36,7 +36,7 @@ function afficher(recettes) {
     }
 
     carte.innerHTML = `
-      <img src="${recette.strMealThumb}" class="card-img-top object-fit-cover" style="height: 180px;" alt="${recette.strMeal}">
+      <img src="${recette.strMealThumb}" class="card-img-top object-fit-cover" style="height: 180px;" alt="${recette.strMeal}" onerror="this.onerror=null; this.src='./img/logoecriture.png';">
       <div class="card-body d-flex flex-column p-3">
         <h3 class="card-title h6 fw-bold mb-2">${recette.strMeal}</h3>
         <div class="d-flex flex-wrap gap-1 mt-auto">
@@ -111,7 +111,7 @@ function ouvrirRecette(recette) {
 
   DETAIL.innerHTML = `
     <h2>${recette.strMeal}</h2>
-    <img class="grande-image" src="${recette.strMealThumb}" alt="${recette.strMeal}">
+    <img class="grande-image" src="${recette.strMealThumb}" alt="${recette.strMeal}" onerror="this.onerror=null; this.src='./img/logoecriture.png';">
     <div class="badges">
       <span class="badge-info">${recette.strCategory || "Catégorie non précisée"}</span>
       <span class="badge-info">${recette.strArea || "Origine non précisée"}</span>
