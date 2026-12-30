@@ -2,7 +2,7 @@
 /* CONSTANTES                                                                 */
 /******************************************************************************/
 
-const VERSION = "cookly-v12";
+const VERSION = "cookly-v13";
 
 const RESSOURCES = [
     "./",
