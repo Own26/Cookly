@@ -2,7 +2,7 @@
 /* CONSTANTES                                                                 */
 /******************************************************************************/
 
-const VERSION = "cookly-v34";
+const VERSION = "cookly-v27";
 
 const RESSOURCES = [
     "./",
@@ -55,8 +55,7 @@ async function caching() {
 
     for (const ressource of RESSOURCES) {
         try {
-            await CACHE.add(ressource);
-            console.log("En cache :", ressource);
+            await CACHE.add(new Request(ressource, { cache: "reload" })); console.log("En cache :", ressource);
         } catch (error) {
             console.warn("Ressource ignorée :", ressource, error);
         }
@@ -79,8 +78,6 @@ function onActivate(event) {
                     .filter(key => key.startsWith("cookly-") && key !== VERSION)
                     .map(key => caches.delete(key))
             );
-
-            await self.clients.claim();
         })()
     );
 }
