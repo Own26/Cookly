@@ -56,7 +56,7 @@ main h2 {
 }
 
 
-/* Accueil & Recettes */
+/* Accueil & Recettes : grille, blocs et cartes */
 
 .accueil h1 {
     font-size: 1.8em;
@@ -174,7 +174,7 @@ main h2 {
 }
 
 
-/* Modale Bootstrap (contenu recette) */
+/* Modale Bootstrap : présentation du détail d’une recette */
 
 .modal-content {
     border-radius: 16px;
@@ -283,7 +283,7 @@ main h2 {
 }
 
 
-/* Page Mes recettes */
+/* Page Mes recettes : onglets, formulaire et aperçu caméra */
 
 .onglets {
     display: flex;
@@ -342,7 +342,7 @@ main h2 {
 }
 
 
-/* Page Garde-Manger */
+/* Page Garde-Manger : liste des aliments et retours de recherche */
 
 .zone {
     max-width: 900px;
@@ -386,7 +386,7 @@ footer span {
 }
 
 
-/* Petits écrans */
+/* Adaptations pour les écrans mobiles */
 
 @media (max-width: 768px) {
     .accueil h1 {

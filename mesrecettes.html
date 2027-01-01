@@ -39,6 +39,7 @@
 
 <body>
 
+    <!-- En-tête et navigation principale -->
     <header>
         <nav class="navbar navbar-expand-lg bg-white shadow-sm">
             <div class="container-fluid">
@@ -69,6 +70,7 @@
         </nav>
     </header>
 
+    <!-- Contenu principal : favoris, création et recettes personnelles -->
     <main class="container py-5">
 
         <section class="text-center mb-5">
@@ -85,6 +87,7 @@
             </button>
         </div>
 
+        <!-- Liste des recettes enregistrées en favoris -->
         <section id="favoris">
             <h2 class="mb-4">Mes recettes préférées</h2>
 
@@ -95,6 +98,7 @@
             </p>
         </section>
 
+        <!-- Formulaire de création avec prise de photo -->
         <section id="creation" hidden>
             <div class="formulaire">
                 <h2 class="mb-4">Créer ma recette</h2>
@@ -140,6 +144,7 @@
             </div>
         </section>
 
+        <!-- Recettes créées directement dans Cookly -->
         <section class="mt-5">
             <h2 class="mb-4">Mes créations</h2>
 
@@ -152,6 +157,7 @@
 
     </main>
 
+    <!-- Fenêtre de détail des recettes -->
     <div class="modal fade" id="fenetre" tabindex="-1" aria-hidden="true">
         <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
             <div class="modal-content">
@@ -163,6 +169,7 @@
         </div>
     </div>
 
+    <!-- Pied de page -->
     <footer class="bg-white shadow-sm py-3 px-4 d-flex justify-content-between align-items-center">
         <p class="mb-0">Cookly</p>
         <span>© 2026 Cookly · Projet étudiant</span>

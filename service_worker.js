@@ -2,7 +2,8 @@
 /* CONSTANTES                                                                 */
 /******************************************************************************/
 
-const VERSION = "cookly-v36";
+// Changer cette version déclenche la création d’un nouveau cache.
+const VERSION = "cookly-v27";
 
 const RESSOURCES = [
     "./",
@@ -40,6 +41,7 @@ self.addEventListener("fetch", onFetch);
 /* INSTALLATION DU SERVICE WORKER                                             */
 /******************************************************************************/
 
+// Prépare le cache dès l’installation pour que les pages principales soient disponibles hors ligne.
 function onInstall(event) {
     console.log("Installation de Cookly");
 
@@ -50,6 +52,8 @@ function onInstall(event) {
 /* MISE EN CACHE                                                              */
 /******************************************************************************/
 
+// Mise en cache des ressources listées plus haut. Une ressource en erreur
+// n’empêche pas les autres d’être ajoutées.
 async function caching() {
     const CACHE = await caches.open(VERSION);
 
@@ -66,6 +70,7 @@ async function caching() {
 /* ACTIVATION                                                                 */
 /******************************************************************************/
 
+// Supprime les anciens caches Cookly pour éviter de garder plusieurs versions.
 function onActivate(event) {
     console.log("Activation de Cookly");
 
@@ -86,6 +91,7 @@ function onActivate(event) {
 /* FETCH                                                                      */
 /******************************************************************************/
 
+// On laisse passer les requêtes non-GET et celles qui partent vers un autre domaine.
 function onFetch(event) {
     if (event.request.method !== "GET") return;
 
@@ -100,6 +106,8 @@ function onFetch(event) {
 /* RÉCUPÉRATION DES RESSOURCES                                                */
 /******************************************************************************/
 
+// Stratégie cache-first : le cache est prioritaire, puis le réseau prend le relais.
+// Les réponses réseau valides sont ajoutées au cache pour les prochaines visites.
 async function getResponse(request) {
     const CACHE = await caches.open(VERSION);
     const RESPONSE = await CACHE.match(request);

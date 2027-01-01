@@ -1,3 +1,4 @@
+// Données du garde-manger : la liste est conservée dans le navigateur (localStorage).
 const CLE_ALIMENTS = "cooklyAliments";
 const RAYON = 5000;
 
@@ -12,11 +13,16 @@ const STATUT = document.getElementById("statut");
 const LISTE_MAGASINS = document.getElementById("listeMagasins");
 
 
-/* Garde-manger */
+/* Garde-manger : lecture, sauvegarde et mise à jour de la liste */
 
 function lire(cle) {
     try {
-        return JSON.parse(localStorage.getItem(cle)) || [];
+        // JSON.parse transforme la chaîne stockée en tableau d'objets JavaScript.
+        const donnees = JSON.parse(localStorage.getItem(cle));
+        if (donnees) {
+            return donnees;
+        }
+        return [];
     } catch (erreur) {
         console.error("Erreur de lecture :", erreur);
         return [];
@@ -24,6 +30,7 @@ function lire(cle) {
 }
 
 function sauvegarder(aliments) {
+    // JSON.stringify convertit le tableau en chaîne de caractères pour localStorage.
     localStorage.setItem(CLE_ALIMENTS, JSON.stringify(aliments));
 }
 
@@ -33,70 +40,95 @@ function afficherAliments() {
     LISTE_ALIMENTS.innerHTML = "";
     VIDE_ALIMENTS.hidden = aliments.length > 0;
 
-    aliments.forEach(function (aliment, index) {
+    // Boucle for classique (R308) à la place de forEach().
+    for (let i = 0; i < aliments.length; i++) {
+        const aliment = aliments[i];
+
         const li = document.createElement("li");
         li.className = "ligne-aliment";
 
         const texte = document.createElement("span");
-        texte.textContent = aliment.quantite
-            ? aliment.nom + " — " + aliment.quantite
-            : aliment.nom;
+        if (aliment.quantite) {
+            texte.textContent = aliment.nom + " — " + aliment.quantite;
+        } else {
+            texte.textContent = aliment.nom;
+        }
 
         const bouton = document.createElement("button");
         bouton.type = "button";
         bouton.className = "btn btn-outline-danger btn-sm";
         bouton.textContent = "Supprimer";
-        bouton.dataset.supprimer = index;
+        // setAttribute / getAttribute (R308) remplace dataset.
+        bouton.setAttribute("data-supprimer", i);
 
         li.appendChild(texte);
         li.appendChild(bouton);
         LISTE_ALIMENTS.appendChild(li);
-    });
+    }
 }
 
 FORMULAIRE.addEventListener("submit", function (evenement) {
     evenement.preventDefault();
 
     const nom = CHAMP_NOM.value.trim();
-    if (!nom) return;
+    if (!nom) {
+        return;
+    }
 
     const aliments = lire(CLE_ALIMENTS);
-    aliments.push({ nom: nom, quantite: CHAMP_QUANTITE.value.trim() });
+    aliments.push({
+        nom: nom,
+        quantite: CHAMP_QUANTITE.value.trim()
+    });
 
     sauvegarder(aliments);
     FORMULAIRE.reset();
     afficherAliments();
 });
 
+// Délégation d'événement : boucle while sur parentElement à la place de closest().
 LISTE_ALIMENTS.addEventListener("click", function (evenement) {
-    const bouton = evenement.target.closest("[data-supprimer]");
-    if (!bouton) return;
+    let element = evenement.target;
 
-    const aliments = lire(CLE_ALIMENTS);
-    aliments.splice(Number(bouton.dataset.supprimer), 1);
+    while (element && element !== LISTE_ALIMENTS) {
+        if (element.hasAttribute && element.hasAttribute("data-supprimer")) {
+            const index = parseInt(element.getAttribute("data-supprimer"), 10);
+            const aliments = lire(CLE_ALIMENTS);
+            aliments.splice(index, 1);
 
-    sauvegarder(aliments);
-    afficherAliments();
+            sauvegarder(aliments);
+            afficherAliments();
+            return;
+        }
+        element = element.parentElement;
+    }
 });
 
 
 /* GPS, magasins et carte Leaflet */
+// La carte est gardée en mémoire pour éviter de la recréer à chaque recherche.
 
 let carteLeaflet = null;
 let calqueMarqueurs = null;
 
 function afficherStatut(message, type) {
     STATUT.textContent = message;
-    STATUT.className = "statut" + (type ? " " + type : "");
+    if (type) {
+        STATUT.className = "statut " + type;
+    } else {
+        STATUT.className = "statut";
+    }
 }
 
 function afficherCarte(lat, lon, magasins) {
     const divCarte = document.getElementById("carteMagasins");
-    if (!divCarte || typeof L === "undefined") return;
+    if (!divCarte || typeof L === "undefined") {
+        return;
+    }
 
     divCarte.style.display = "block";
 
-    // Initialisation de la carte si elle n'existe pas encore
+    // Initialisation de la carte Leaflet si elle n'existe pas encore (TP3 R308).
     if (!carteLeaflet) {
         carteLeaflet = L.map("carteMagasins").setView([lat, lon], 13);
 
@@ -117,14 +149,15 @@ function afficherCarte(lat, lon, magasins) {
         .openPopup();
 
     // Marqueurs des magasins trouvés
-    magasins.forEach(function (magasin) {
+    for (let i = 0; i < magasins.length; i++) {
+        const magasin = magasins[i];
         if (magasin.lat && magasin.lon) {
-            const popupHtml = `<strong>${magasin.nom}</strong><br>${magasin.adresse}`;
+            const popupHtml = "<strong>" + magasin.nom + "</strong><br>" + magasin.adresse;
             L.marker([magasin.lat, magasin.lon])
                 .addTo(calqueMarqueurs)
                 .bindPopup(popupHtml);
         }
-    });
+    }
 
     // Corrige l'affichage si la div était masquée
     setTimeout(function () {
@@ -140,28 +173,30 @@ function afficherMagasins(magasins) {
         return;
     }
 
-    magasins.forEach(function (magasin) {
+    for (let i = 0; i < magasins.length; i++) {
+        const magasin = magasins[i];
         const colonne = document.createElement("div");
         colonne.className = "col-12 col-md-6";
 
-        const adresseHtml = magasin.adresse
-            ? `<p class="card-text small mb-0"><strong>Adresse :</strong> ${magasin.adresse}</p>`
-            : "";
+        let adresseHtml = "";
+        if (magasin.adresse) {
+            adresseHtml = '<p class="card-text small mb-0"><strong>Adresse :</strong> ' + magasin.adresse + "</p>";
+        }
 
-        colonne.innerHTML = `
-            <article class="card h-100 border rounded-3" style="background-color: #fbfaf6;">
-                <div class="card-body">
-                    <h3 class="card-title h6 fw-bold mb-1" style="color: #315b43;">${magasin.nom}</h3>
-                    <p class="card-text small mb-1"><strong>Type :</strong> ${magasin.type}</p>
-                    ${adresseHtml}
-                </div>
-            </article>
-        `;
+        colonne.innerHTML =
+            '<article class="card h-100 border rounded-3" style="background-color: #fbfaf6;">' +
+            '    <div class="card-body">' +
+            '        <h3 class="card-title h6 fw-bold mb-1" style="color: #315b43;">' + magasin.nom + "</h3>" +
+            '        <p class="card-text small mb-1"><strong>Type :</strong> ' + magasin.type + "</p>" +
+            adresseHtml +
+            "    </div>" +
+            "</article>";
 
         LISTE_MAGASINS.appendChild(colonne);
-    });
+    }
 }
 
+// Overpass interroge les données OpenStreetMap dans le rayon défini plus haut.
 async function chercherMagasins(lat, lon) {
     if (!navigator.onLine) {
         afficherStatut("Tu es hors ligne : impossible de rechercher les magasins.", "erreur");
@@ -170,11 +205,10 @@ async function chercherMagasins(lat, lon) {
 
     afficherStatut("Recherche des magasins autour de ta position...");
 
-    const requete = `
-        [out:json][timeout:15];
-        nwr(around:${RAYON},${lat},${lon})["shop"="supermarket"];
-        out center;
-    `;
+    const requete =
+        "[out:json][timeout:15];" +
+        'nwr(around:' + RAYON + "," + lat + "," + lon + ')["shop"="supermarket"];' +
+        "out center;";
 
     try {
         const url = "https://overpass-api.de/api/interpreter?data=" + encodeURIComponent(requete);
@@ -185,31 +219,74 @@ async function chercherMagasins(lat, lon) {
         }
 
         const donnees = await reponse.json();
-        const elements = donnees.elements || [];
+        let elements = donnees.elements;
+        if (!elements) {
+            elements = [];
+        }
 
-        const magasins = elements
-            .map(function (el) {
-                const tags = el.tags || {};
+        // Boucle for + if + push() à la place de map(), filter() et slice(0, 5).
+        const magasins = [];
 
-                const rue = [tags["addr:housenumber"], tags["addr:street"]]
-                    .filter(Boolean)
-                    .join(" ");
-                const adresse = [rue, tags["addr:city"]]
-                    .filter(Boolean)
-                    .join(", ");
+        for (let i = 0; i < elements.length; i++) {
+            const el = elements[i];
+            let tags = el.tags;
+            if (!tags) {
+                tags = {};
+            }
 
-                return {
-                    nom: tags.name || "Supermarché",
+            let rue = "";
+            if (tags["addr:housenumber"]) {
+                rue = tags["addr:housenumber"];
+            }
+            if (tags["addr:street"]) {
+                if (rue !== "") {
+                    rue = rue + " ";
+                }
+                rue = rue + tags["addr:street"];
+            }
+
+            let adresse = rue;
+            if (tags["addr:city"]) {
+                if (adresse !== "") {
+                    adresse = adresse + ", ";
+                }
+                adresse = adresse + tags["addr:city"];
+            }
+
+            if (adresse !== "") {
+                let nomMagasin = "Supermarché";
+                if (tags.name) {
+                    nomMagasin = tags.name;
+                }
+
+                let latitude = null;
+                if (el.lat) {
+                    latitude = el.lat;
+                } else if (el.center) {
+                    latitude = el.center.lat;
+                }
+
+                let longitude = null;
+                if (el.lon) {
+                    longitude = el.lon;
+                } else if (el.center) {
+                    longitude = el.center.lon;
+                }
+
+                magasins.push({
+                    nom: nomMagasin,
                     type: "Supermarché",
                     adresse: adresse,
-                    lat: el.lat || (el.center ? el.center.lat : null),
-                    lon: el.lon || (el.center ? el.center.lon : null)
-                };
-            })
-            .filter(function (magasin) {
-                return magasin.adresse !== "";
-            })
-            .slice(0, 5);
+                    lat: latitude,
+                    lon: longitude
+                });
+
+                // On limite à 5 magasins (équivalent de slice(0, 5)).
+                if (magasins.length >= 5) {
+                    break;
+                }
+            }
+        }
 
         afficherStatut(magasins.length + " magasin(s) trouvé(s) près de toi.", "ok");
         afficherCarte(lat, lon, magasins);
@@ -220,6 +297,7 @@ async function chercherMagasins(lat, lon) {
     }
 }
 
+// Récupère la position GPS via l'API Geolocation, puis lance la recherche des supermarchés.
 function localiser() {
     if (!("geolocation" in navigator)) {
         afficherStatut("La géolocalisation n'est pas disponible sur ce navigateur.", "erreur");

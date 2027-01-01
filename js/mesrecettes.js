@@ -1,3 +1,4 @@
+// Les favoris viennent de la page Découvrir ; les créations ont leur propre clé.
 const CLE_FAVORIS = "gardeManger";
 const CLE_PERSO = "cooklyRecettesPerso";
 
@@ -44,9 +45,14 @@ ONGLET_CREER.addEventListener("click", function () {
 
 /* Affichage */
 
+// Lecture sécurisée : si le contenu stocké est invalide, on repart sur une liste vide.
 function lire(cle) {
     try {
-        return JSON.parse(localStorage.getItem(cle)) || [];
+        const donnees = JSON.parse(localStorage.getItem(cle));
+        if (donnees) {
+            return donnees;
+        }
+        return [];
     } catch (erreur) {
         console.error("Erreur de lecture :", erreur);
         return [];
@@ -66,28 +72,36 @@ function ajouterColonne(liste, contenu) {
     liste.appendChild(colonne);
 }
 
+// Les cartes sont reconstruites à partir des données enregistrées.
 function afficherFavoris() {
     const recettes = lire(CLE_FAVORIS);
 
     LISTE_FAVORIS.innerHTML = "";
     document.getElementById("videFavoris").hidden = recettes.length > 0;
 
-    recettes.forEach(function (recette, index) {
-        ajouterColonne(LISTE_FAVORIS, `
-            <article class="card h-100 shadow-sm border-0 rounded-4 overflow-hidden carte" data-voir="${index}" style="cursor: pointer;">
-                <img src="${recette.strMealThumb}" class="card-img-top object-fit-cover" style="height: 190px;" alt="Photo de la recette">
-                <div class="card-body d-flex flex-column">
-                    <h3 class="card-title h5 fw-bold" style="color: #315b43;">${recette.strMeal}</h3>
-                    <div class="mb-3">
-                        <span class="badge text-bg-light border">${recette.strCategory || "Catégorie"}</span>
-                    </div>
-                    <button class="btn btn-outline-danger btn-sm mt-auto" data-retirer="${index}">
-                        Retirer des favoris
-                    </button>
-                </div>
-            </article>
-        `);
-    });
+    for (let i = 0; i < recettes.length; i++) {
+        const recette = recettes[i];
+        let categorie = "Catégorie";
+        if (recette.strCategory) {
+            categorie = recette.strCategory;
+        }
+
+        const html =
+            '<article class="card h-100 shadow-sm border-0 rounded-4 overflow-hidden carte" data-voir="' + i + '" style="cursor: pointer;">' +
+            '    <img src="' + recette.strMealThumb + '" class="card-img-top object-fit-cover" style="height: 190px;" alt="Photo de la recette">' +
+            '    <div class="card-body d-flex flex-column">' +
+            '        <h3 class="card-title h5 fw-bold" style="color: #315b43;">' + recette.strMeal + "</h3>" +
+            '        <div class="mb-3">' +
+            '            <span class="badge text-bg-light border">' + categorie + "</span>" +
+            "        </div>" +
+            '        <button class="btn btn-outline-danger btn-sm mt-auto" data-retirer="' + i + '">' +
+            "            Retirer des favoris" +
+            "        </button>" +
+            "    </div>" +
+            "</article>";
+
+        ajouterColonne(LISTE_FAVORIS, html);
+    }
 }
 
 function afficherPerso() {
@@ -96,27 +110,30 @@ function afficherPerso() {
     LISTE_PERSO.innerHTML = "";
     document.getElementById("videPerso").hidden = recettes.length > 0;
 
-    recettes.forEach(function (recette, index) {
-        const photo = recette.photo
-            ? `<img class="card-img-top object-fit-cover" style="height: 220px;" src="${recette.photo}" alt="Photo de ${recette.nom}">`
-            : "";
+    for (let i = 0; i < recettes.length; i++) {
+        const recette = recettes[i];
+        let photo = "";
+        if (recette.photo) {
+            photo = '<img class="card-img-top object-fit-cover" style="height: 220px;" src="' + recette.photo + '" alt="Photo de ' + recette.nom + '">';
+        }
 
-        ajouterColonne(LISTE_PERSO, `
-            <article class="card h-100 shadow-sm border-0 rounded-4 overflow-hidden fiche">
-                ${photo}
-                <div class="card-body d-flex flex-column">
-                    <h3 class="card-title h5 fw-bold" style="color: #315b43;">${recette.nom}</h3>
-                    <h5 class="h6 fw-bold mt-2">Ingrédients</h5>
-                    <p class="card-text small">${recette.ingredients}</p>
-                    <h5 class="h6 fw-bold">Préparation</h5>
-                    <p class="card-text small">${recette.instructions}</p>
-                    <button class="btn btn-outline-danger btn-sm mt-auto" data-supprimer="${index}">
-                        Supprimer
-                    </button>
-                </div>
-            </article>
-        `);
-    });
+        const html =
+            '<article class="card h-100 shadow-sm border-0 rounded-4 overflow-hidden fiche">' +
+            photo +
+            '    <div class="card-body d-flex flex-column">' +
+            '        <h3 class="card-title h5 fw-bold" style="color: #315b43;">' + recette.nom + "</h3>" +
+            '        <h5 class="h6 fw-bold mt-2">Ingrédients</h5>' +
+            '        <p class="card-text small">' + recette.ingredients + "</p>" +
+            '        <h5 class="h6 fw-bold">Préparation</h5>' +
+            '        <p class="card-text small">' + recette.instructions + "</p>" +
+            '        <button class="btn btn-outline-danger btn-sm mt-auto" data-supprimer="' + i + '">' +
+            "            Supprimer" +
+            "        </button>" +
+            "    </div>" +
+            "</article>";
+
+        ajouterColonne(LISTE_PERSO, html);
+    }
 }
 
 function ouvrirRecette(recette) {
@@ -127,36 +144,55 @@ function ouvrirRecette(recette) {
         const quantite = recette["strMeasure" + i];
 
         if (nom && nom.trim() !== "") {
-            ingredients += "<li>" + (quantite || "").trim() + " " + nom + "</li>";
+            let mesure = "";
+            if (quantite) {
+                mesure = quantite.trim();
+            }
+            ingredients = ingredients + "<li>" + mesure + " " + nom + "</li>";
         }
     }
 
-    DETAIL.innerHTML = `
-        <h2>${recette.strMeal}</h2>
-        <img class="grande-image" src="${recette.strMealThumb}" alt="Image recette">
-        <div class="badges">
-            <span class="badge-info">${recette.strCategory || "Catégorie non précisée"}</span>
-            <span class="badge-info">${recette.strArea || "Origine non précisée"}</span>
-        </div>
-        <h3>Ingrédients</h3>
-        <ul class="liste-ingredients">${ingredients}</ul>
-        <h3>Instructions</h3>
-        <p class="instructions">${recette.strInstructions || "Aucune instruction disponible."}</p>
-        <div class="mt-3">
-            <button class="partager btn btn-outline-secondary rounded-pill px-4" type="button">Partager</button>
-        </div>
-    `;
+    let categorie = "Catégorie non précisée";
+    if (recette.strCategory) {
+        categorie = recette.strCategory;
+    }
+
+    let origine = "Origine non précisée";
+    if (recette.strArea) {
+        origine = recette.strArea;
+    }
+
+    let instructions = "Aucune instruction disponible.";
+    if (recette.strInstructions) {
+        instructions = recette.strInstructions;
+    }
+
+    DETAIL.innerHTML =
+        "<h2>" + recette.strMeal + "</h2>" +
+        '<img class="grande-image" src="' + recette.strMealThumb + '" alt="Image recette">' +
+        '<div class="badges">' +
+        '    <span class="badge-info">' + categorie + "</span>" +
+        '    <span class="badge-info">' + origine + "</span>" +
+        "</div>" +
+        "<h3>Ingrédients</h3>" +
+        '<ul class="liste-ingredients">' + ingredients + "</ul>" +
+        "<h3>Instructions</h3>" +
+        '<p class="instructions">' + instructions + "</p>" +
+        '<div class="mt-3">' +
+        '    <button class="partager btn btn-outline-secondary rounded-pill px-4" type="button">Partager</button>' +
+        "</div>";
 
     DETAIL.querySelector(".partager").addEventListener("click", function () {
-        partagerRecette(recette.strMeal, `Découvre la recette : ${recette.strMeal}`);
+        partagerRecette(recette.strMeal, "Découvre la recette : " + recette.strMeal);
     });
 
     modaleRecette.show();
 }
 
 
-/* Caméra */
+/* Caméra : aperçu vidéo, capture sur canvas puis sauvegarde de l'image */
 
+// Demande l'accès à la caméra arrière via l'API MediaDevices.
 async function ouvrirCamera() {
     try {
         flux = await navigator.mediaDevices.getUserMedia({
@@ -174,6 +210,8 @@ async function ouvrirCamera() {
     }
 }
 
+// Le canvas sert à redimensionner la photo avant de la convertir en JPEG.
+// La qualité est réduite pour limiter la place prise dans le localStorage.
 function prendrePhoto() {
     let largeur = VIDEO.videoWidth;
     let hauteur = VIDEO.videoHeight;
@@ -194,9 +232,13 @@ function prendrePhoto() {
     fermerCamera();
 }
 
+// Arrête toutes les pistes vidéo pour libérer réellement la caméra.
 function fermerCamera() {
     if (flux) {
-        flux.getTracks().forEach(piste => piste.stop());
+        const pistes = flux.getTracks();
+        for (let i = 0; i < pistes.length; i++) {
+            pistes[i].stop();
+        }
         flux = null;
     }
 
@@ -213,7 +255,7 @@ BOUTON_PHOTO.addEventListener("click", prendrePhoto);
 BOUTON_STOP.addEventListener("click", fermerCamera);
 
 
-/* Nouvelle recette */
+/* Nouvelle recette : formulaire et sauvegarde des données personnelles */
 
 FORMULAIRE.addEventListener("submit", function (evenement) {
     evenement.preventDefault();
@@ -244,27 +286,38 @@ FORMULAIRE.addEventListener("submit", function (evenement) {
 });
 
 
-/* Clics sur les cartes */
+/* Clics sur les cartes : délégation pour gérer aussi les cartes recréées */
+
+// Remplace closest() et dataset par une boucle while et getAttribute() (R308).
+function trouverElementAvecAttribut(cible, attribut) {
+    let element = cible;
+    while (element && element !== document) {
+        if (element.hasAttribute && element.hasAttribute(attribut)) {
+            return element;
+        }
+        element = element.parentElement;
+    }
+    return null;
+}
 
 document.addEventListener("click", function (evenement) {
-    const boutonRetirer = evenement.target.closest("[data-retirer]");
-
+    const boutonRetirer = trouverElementAvecAttribut(evenement.target, "data-retirer");
     if (boutonRetirer) {
-        retirer(CLE_FAVORIS, Number(boutonRetirer.dataset.retirer));
+        retirer(CLE_FAVORIS, parseInt(boutonRetirer.getAttribute("data-retirer"), 10));
         afficherFavoris();
         return;
     }
 
-    const fiche = evenement.target.closest("[data-voir]");
-
+    const fiche = trouverElementAvecAttribut(evenement.target, "data-voir");
     if (fiche) {
-        ouvrirRecette(lire(CLE_FAVORIS)[Number(fiche.dataset.voir)]);
+        const index = parseInt(fiche.getAttribute("data-voir"), 10);
+        ouvrirRecette(lire(CLE_FAVORIS)[index]);
+        return;
     }
 
-    const boutonSupprimer = evenement.target.closest("[data-supprimer]");
-
+    const boutonSupprimer = trouverElementAvecAttribut(evenement.target, "data-supprimer");
     if (boutonSupprimer) {
-        retirer(CLE_PERSO, Number(boutonSupprimer.dataset.supprimer));
+        retirer(CLE_PERSO, parseInt(boutonSupprimer.getAttribute("data-supprimer"), 10));
         afficherPerso();
     }
 });
